@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Shanzu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Dancing+Script:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#ff4d6d,#ff99ac);
+  font-family:"Poppins",sans-serif;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+
+.container{
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(12px);
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  max-width:850px;
+  width:94%;
+  z-index:2;
+}
+
+h1{margin-bottom:25px}
+
+.buttons{display:flex;justify-content:center;gap:20px;margin-top:20px}
+
+button{
+  border:none;
+  padding:14px 26px;
+  border-radius:999px;
+  font-size:1rem;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.25s;
+}
+
+.primary{background:#ff3366;color:white}
+.secondary{background:white;color:#ff3366}
+
+.gifts{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.gift{
+  flex:1;
+  min-width:220px;
+  background:rgba(255,255,255,0.18);
+  padding:20px;
+  border-radius:16px;
+  cursor:pointer;
+}
+
+.stickers img{width:70px}
+
+/* handwritten paragraph */
+.note{
+  font-family:"Dancing Script",cursive;
+  font-size:1.5rem;
+  line-height:1.8;
+}
+
+/* floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 6s linear infinite;
+  opacity:0.7;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-110vh)}
+}
+
+/* confetti */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:0;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(720deg);}
+}
+
+/* final page mobile text */
+.finalText{
+  font-size:clamp(14px,3.8vw,20px);
+  line-height:1.6;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 LOCAL BACKGROUND MUSIC -->
+<audio autoplay loop>
+  <source src="perfect.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="app"></div>
+
+<script>
+const app=document.getElementById("app");
+let gift2Opened=false;
+
+/* floating hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,400);
+
+/* confetti */
+function confetti(){
+  for(let i=0;i<80;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+/* first page */
+function firstPage(){
+app.innerHTML=`
+<h1>Will you be mine forever? 🥺</h1>
+<div class="buttons">
+<button class="primary" onclick="giftsPage()">Yes</button>
+<button class="secondary" onclick="giftsPage()">YES</button>
+</div>
+`;
+}
+
+/* gifts page */
+function giftsPage(){
+app.innerHTML=`
+<h1>Pick your gifts 🎁</h1>
+
+<div class="gifts">
+
+<div class="gift" onclick="gift1()">
+<div class="stickers">
+<img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+<img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+</div>
+<h3>Gift 1</h3>
+</div>
+
+<div class="gift" onclick="gift2()">
+<div class="stickers">
+<img src="https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif">
+<img src="https://media.giphy.com/media/9d3LQ6TdV2Flo8ODTU/giphy.gif">
+<img src="https://media.giphy.com/media/l4FGGafcOHmrlQxG0/giphy.gif">
+</div>
+<h3>Gift 2</h3>
+</div>
+
+</div>
+
+${gift2Opened ? `<br><button class="primary" onclick="finalPage()">Finally</button>` : ``}
+`;
+}
+
+/* gift 2 handwritten */
+function gift2(){
+gift2Opened=true;
+app.innerHTML=`
+<h1>Gift 2 💌</h1>
+<div class="note">
+My Shanzay, thank u for being the way u are. Thank u for being my girl and choosing me as ur man.
+I promise i will hold onto u forever, nothing can and will separate me from u.
+Im sorry for being so annoying sometimes.
+Please always be the same and don't change.
+And i will always wait for u. Patiently.
+Like i do.
+U are always gonne be my first and last.
+Forever yours, A.
+</div>
+<br>
+<button onclick="giftsPage()">Back</button>
+`;
+}
+
+/* FINAL PAGE */
+function finalPage(){
+app.innerHTML=`
+<div class="finalText">
+i know i have said this before; but i ahmad khan, promise u to never let go of ur hand no matter how hard things get...
+i love you 3000.
+1 million kisses for my baby.
+A.
+</div>
+`;
+}
+
+firstPage();
+</script>
+
+</body>
+</html>
